@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le guide détaillé · Partie 2 · Amal Boukhdhir</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23F26419'/><text x='16' y='24' font-family='Impact, Arial Black, sans-serif' font-size='24' font-weight='900' fill='%23FFFFFF' text-anchor='middle' letter-spacing='-0.5'>A</text><rect x='11' y='27' width='10' height='2' rx='1' fill='%23FFE8A8'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --orange:#F26419;--orange-dark:#C24E10;--cream:#FAFAFA;--yellow:#FFE8A8;
+    --ink:#1A1A1A;--g700:#555;--g500:#888;--g200:#D5D2CC;--g100:#F1EFE8;
+    --solid:'Bebas Neue',Impact,sans-serif;--soft:'Nunito','Helvetica Neue',sans-serif;--mono:'JetBrains Mono',monospace;
+  }
+  html,body{background:var(--cream);color:var(--ink);-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+  body{font-family:var(--soft);font-size:17px;line-height:1.65}
+  h1,h2,h3,h4{font-family:var(--solid);font-weight:400;letter-spacing:.04em;line-height:1.05}
+  .wrap{max-width:860px;margin:0 auto;padding:0 22px}
+  .hl{background:var(--yellow);padding:0 4px;border-radius:2px}
+  .eyebrow{font-family:var(--solid);color:var(--orange);letter-spacing:.2em;font-size:14px}
+  .rule{width:64px;height:5px;background:var(--orange);border-radius:3px}
+  a{color:var(--orange-dark);word-break:break-word}
+
+  /* HERO */
+  .hero{padding:64px 0 44px}
+  .hero h1{font-size:48px;line-height:.97;margin:16px 0 20px}
+  .hero h1 .o{color:var(--orange)}
+  @media(min-width:700px){.hero h1{font-size:76px}}
+  .hero .sub{font-size:19px;color:var(--g700);font-style:italic;max-width:620px}
+  .hero .author{margin-top:24px;font-family:var(--solid);letter-spacing:2px;font-size:15px}
+  .hero .author span{font-family:var(--soft);font-size:13px;color:var(--g500);letter-spacing:0;display:block}
+
+  /* TOC */
+  .toc{background:#fff;border:1px solid var(--g200);border-radius:14px;padding:22px 26px;margin:20px 0 10px}
+  .toc .lbl{font-family:var(--solid);letter-spacing:2px;color:var(--orange);font-size:13px;margin-bottom:12px}
+  .toc ol{list-style:none;counter-reset:toc}
+  .toc li{counter-increment:toc;margin-bottom:9px;font-size:15px;padding-left:30px;position:relative}
+  .toc li::before{content:counter(toc);position:absolute;left:0;top:0;font-family:var(--solid);color:var(--orange);font-size:15px}
+  .toc a{color:var(--ink);text-decoration:none}
+  .toc a:hover{color:var(--orange)}
+  .toc .day{font-family:var(--solid);letter-spacing:1px;color:var(--g500);font-size:12px;margin:14px 0 6px;display:block}
+
+  /* SECTION */
+  section{padding:38px 0;border-top:1px solid var(--g200)}
+  .day-tag{font-family:var(--solid);letter-spacing:3px;color:var(--orange);font-size:13px}
+  section h2{font-size:32px;margin:6px 0 8px}
+  @media(min-width:700px){section h2{font-size:42px}}
+  .sec-intro{font-size:17px;color:var(--g700);max-width:680px;margin-bottom:8px}
+
+  /* STEP */
+  .step{margin:26px 0;padding-top:22px;border-top:1px dashed var(--g200)}
+  .step:first-of-type{border-top:none}
+  .step-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:12px}
+  .step-num{flex-shrink:0;font-family:var(--solid);background:var(--ink);color:#fff;width:46px;height:46px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:22px;letter-spacing:1px}
+  .step-title{font-family:var(--solid);font-size:25px;letter-spacing:.5px;padding-top:6px}
+  .step-body{padding-left:0}
+  @media(min-width:700px){.step-body{padding-left:60px}}
+  .step-body p{margin-bottom:12px}
+  ol.actions{list-style:none;counter-reset:act;margin:12px 0}
+  ol.actions>li{counter-increment:act;position:relative;padding:9px 0 9px 38px;border-bottom:1px solid var(--g100)}
+  ol.actions>li::before{content:counter(act);position:absolute;left:0;top:9px;font-family:var(--solid);background:var(--yellow);color:var(--ink);width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:15px}
+
+  /* CHIP / VALUE */
+  .chip{font-family:var(--mono);font-size:13.5px;background:var(--g100);border:1px solid var(--g200);border-radius:6px;padding:2px 7px;color:var(--ink);white-space:nowrap}
+  .my{font-family:var(--mono);font-size:13.5px;background:#FFF3E6;border:1px solid #F5C9A0;border-radius:6px;padding:2px 7px;color:var(--orange-dark)}
+
+  /* CALLOUTS */
+  .callout{border-radius:0 10px 10px 0;padding:14px 18px;margin:14px 0;font-size:15px}
+  .warn{background:#fff;border-left:4px solid var(--orange)}
+  .warn .lbl{font-family:var(--solid);letter-spacing:2px;font-size:12px;color:var(--orange);margin-bottom:5px}
+  .tip{background:#FBFAF6;border-left:4px solid var(--yellow)}
+  .tip .lbl{font-family:var(--solid);letter-spacing:2px;font-size:12px;color:var(--orange-dark);margin-bottom:5px}
+  .ex{background:#FFF3E6;border-left:4px solid var(--orange)}
+  .ex .lbl{font-family:var(--solid);letter-spacing:2px;font-size:12px;color:var(--orange-dark);margin-bottom:5px}
+
+  /* PROMPT BOX */
+  .prompt{background:var(--ink);color:#EDE9E2;border-radius:12px;padding:16px 18px;margin:14px 0;font-family:var(--soft);font-size:14.5px;line-height:1.55}
+  .prompt .lbl{font-family:var(--solid);letter-spacing:2px;font-size:12px;color:var(--orange);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+  .prompt .txt{font-style:italic;color:#D8D2C8}
+
+  /* OUTRO */
+  .outro{background:var(--ink);color:var(--cream);padding:50px 0;border:none}
+  .outro h2{color:var(--cream);font-size:34px;margin-bottom:12px}
+  .outro h2 .o{color:var(--orange)}
+  .outro p{color:rgba(250,250,250,.8);max-width:620px;margin-bottom:10px}
+  .outro .tag{font-family:var(--solid);letter-spacing:3px;color:var(--orange);font-size:20px;margin-top:18px}
+  .foot{padding:26px 0;font-size:12px;color:var(--g500);font-style:italic;text-align:center}
+
+  .next-btn,.wa-btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--solid);letter-spacing:1.5px;font-size:18px;padding:15px 30px;border-radius:10px;text-decoration:none;transition:all .15s;cursor:pointer}
+  .next-btn{background:var(--orange);color:#fff}
+  .next-btn:hover{background:var(--orange-dark)}
+  .wa-btn{background:#25D366;color:#fff}
+  .wa-btn:hover{background:#1da851}
+  .site-link{color:var(--orange);font-family:var(--soft);font-weight:700;text-decoration:none;font-size:15px}
+  .site-link:hover{text-decoration:underline}
+  .nextpart{text-align:center}
+  .nextpart h2{font-size:34px;margin:8px 0 12px}
+  .backlink{display:inline-block;margin-top:14px;color:var(--g500);font-size:14px;text-decoration:none}
+  .backlink:hover{color:var(--orange)}
+
+  /* Progress bar */
+  .progress-bar{position:sticky;top:0;z-index:50;background:var(--ink);color:var(--cream);padding:11px 0}
+  .progress-inner{max-width:860px;margin:0 auto;padding:0 22px;display:flex;align-items:center;gap:14px}
+  .progress-track{flex:1;height:9px;background:#3A3631;border-radius:5px;overflow:hidden}
+  .progress-fill{height:100%;background:var(--orange);width:0%;transition:width .3s ease;border-radius:5px}
+  .progress-label{font-family:var(--solid);letter-spacing:1px;font-size:14px;white-space:nowrap}
+  .progress-label b{color:var(--orange)}
+  /* Step checkbox + done */
+  .step-check{flex-shrink:0;width:28px;height:28px;border:2px solid var(--g200);border-radius:7px;display:flex;align-items:center;justify-content:center;font-family:var(--solid);color:#fff;font-size:18px;background:#fff;transition:all .15s;margin-top:4px}
+  .step.done .step-check{background:#639922;border-color:#639922}
+  .step.done .step-title{text-decoration:line-through;color:var(--g500)}
+  .step.done .step-body{opacity:.5}
+
+</style>
+</head>
+<body>
+<div class="progress-bar"><div class="progress-inner"><span class="progress-label">PROGRESSION <b id="p2pct">0%</b></span><div class="progress-track"><div class="progress-fill" id="p2fill"></div></div><span class="progress-label" id="p2count">0 / 0</span></div></div>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="eyebrow">LE GUIDE DÉTAILLÉ · PARTIE 2</div>
+    <h1>CHAQUE ÉTAPE,<br>EN <span class="o">DÉTAIL.</span></h1>
+    <div class="rule" style="margin-bottom:20px"></div>
+    <p class="sub">La Partie 1 te donne le plan et les cases à cocher. Ici, on rentre dans le détail clic par clic — avec mon propre site (amalboukhdhir.ca) comme exemple concret à chaque étape. Aucune compétence technique requise.</p>
+    <div class="author">AMAL BOUKHDHIR<span>De la pression à la liberté</span></div>
+    <a href="index.html" class="backlink">← Revenir au plan (Partie 1)</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="toc">
+    <div class="lbl">CE QUE TU VAS SUIVRE</div>
+    <span class="day">JOUR 1 — FONDATIONS</span>
+    <ol>
+      <li><a href="#a1">Définir ton offre (mon exemple : les 8 erreurs)</a></li>
+      <li><a href="#a2">Créer le guide PDF avec Claude</a></li>
+      <li><a href="#a3">Construire la landing page avec Claude</a></li>
+      <li><a href="#a4">Mettre le code sur GitHub</a></li>
+    </ol>
+    <span class="day">JOUR 2 — MISE EN LIGNE</span>
+    <ol start="5">
+      <li><a href="#b1">Déployer sur Vercel</a></li>
+      <li><a href="#b2">Acheter et brancher le domaine (Cloudflare)</a></li>
+      <li><a href="#b3">Configurer le courriel pro</a></li>
+    </ol>
+    <span class="day">JOUR 3 — FUNNEL EMAIL</span>
+    <ol start="8">
+      <li><a href="#c1">Connecter Brevo au site</a></li>
+      <li><a href="#c2">Authentifier le domaine (anti-spam)</a></li>
+      <li><a href="#c3">Créer les emails et l'automatisation</a></li>
+      <li><a href="#c4">Calendly, test final et lancement</a></li>
+    </ol>
+  </div>
+  <div class="callout tip" style="margin-bottom:0">
+    <div class="lbl">COMMENT LIRE CE GUIDE</div>
+    Garde la <strong>Partie 1</strong> (le planificateur) ouverte à côté pour cocher tes tâches. Ici, suis les sous-étapes numérotées dans l'ordre. Les valeurs en <span class="my">orange</span> sont MES valeurs réelles — remplace-les par les tiennes.
+  </div>
+</div>
+
+<!-- ============ JOUR 1 ============ -->
+<section id="a1">
+  <div class="wrap">
+    <div class="day-tag">JOUR 1 · ÉTAPE 1</div>
+    <h2>DÉFINIR TON OFFRE</h2>
+    <p class="sec-intro">Avant toute technique : qui vises-tu, et qu'est-ce que tu offres gratuitement pour attirer ces personnes ?</p>
+
+    <div class="step">
+      <div class="step-head"><div class="step-num">1</div><div class="step-title">Choisis une niche ultra-précise</div></div>
+      <div class="step-body">
+        <p>Plus c'est précis, plus ça convertit. Un guide pour « tout le monde » ne parle à personne.</p>
+        <div class="callout ex"><div class="lbl">MON EXEMPLE</div>Je ne vise pas « les gens qui veulent gérer leur argent ». Je vise <span class="hl">les immigrant·e·s célibataires au Québec, 28-40 ans, diplômé·e·s</span>. Quelqu'un qui se reconnaît se dit « c'est exactement moi ».</div>
+        <div class="prompt"><div class="lbl">💬 PROMPT À DONNER À CLAUDE</div><div class="txt">« Aide-moi à définir une niche ultra-précise pour mon activité de [ton domaine]. Pose-moi des questions sur mon client idéal : son âge, sa situation, ses peurs, ce qu'il a déjà essayé. Puis propose-moi 3 formulations de niche. »</div></div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-head"><div class="step-num">2</div><div class="step-title">Décide de ton lead magnet</div></div>
+      <div class="step-body">
+        <p>Le lead magnet, c'est le cadeau gratuit que tu offres en échange d'un courriel. Un guide PDF, une checklist, un mini-cours.</p>
+        <div class="callout ex"><div class="lbl">MON EXEMPLE</div>Mon lead magnet : <span class="hl">« Les 8 erreurs financières que je vois le plus souvent »</span>. Un titre qui pique la curiosité et promet une valeur immédiate.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="a2">
+  <div class="wrap">
+    <div class="day-tag">JOUR 1 · ÉTAPE 2</div>
+    <h2>CRÉER LE GUIDE PDF</h2>
+    <p class="sec-intro">Claude écrit le contenu ET génère un PDF professionnel à ton image.</p>
+
+    <div class="step">
+      <div class="step-head"><div class="step-num">3</div><div class="step-title">Rédige le contenu avec Claude</div></div>
+      <div class="step-body">
+        <div class="prompt"><div class="lbl">💬 PROMPT</div><div class="txt">« Écris-moi un guide de [8] erreurs que [ma niche] commet sur [mon sujet]. Pour chaque erreur : ce qu'ils font, ce qui se passe vraiment, le vrai coût, et la solution. Ton chaleureux, comme une grande sœur qui a vu. Termine par une invitation à réserver un appel gratuit. »</div></div>
+        <div class="callout tip"><div class="lbl">ASTUCE</div>Donne à Claude des chiffres réels de ton domaine. Plus c'est concret, plus c'est crédible. Mon guide cite des montants précis (CELI, RRQ, etc.).</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-head"><div class="step-num">4</div><div class="step-title">Définis ton identité visuelle</div></div>
+      <div class="step-body">
+        <p>Demande à Claude de créer un « design system » réutilisable : 2 couleurs, 2 polices, un logo. Tout tes documents seront cohérents.</p>
+        <div class="callout tip"><div class="lbl">LE PRINCIPE</div>Choisis <strong>2 couleurs</strong> (une couleur d'accent forte + un fond neutre reposant) + <strong>un surligneur</strong> pour les termes clés, et <strong>2 polices</strong> (une marquante pour les titres, une lisible pour le texte). Demande à Claude de créer <span class="hl">ta propre palette unique</span> — la tienne, pas celle de quelqu'un d'autre. C'est ce qui rend ta marque reconnaissable.</div>
+        <div class="prompt"><div class="lbl">💬 PROMPT</div><div class="txt">« Crée un design system réutilisable pour ma marque : propose-moi une palette de 2 couleurs + un surligneur, 2 polices (une solide pour les titres, une douce pour le texte), et génère un logo avec mon nom. Garde ça sobre et professionnel. »</div></div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-head"><div class="step-num">5</div><div class="step-title">Génère le PDF</div></div>
+      <div class="step-body">
+        <p>Une fois le contenu et le design prêts, demande à Claude de tout assembler en PDF.</p>
+        <div class="prompt"><div class="lbl">💬 PROMPT</div><div class="txt">« Génère maintenant le guide en PDF professionnel avec mon design system : page de couverture, une section par erreur avec mise en page soignée, et une page finale avec mon appel à l'action. »</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="a3">
+  <div class="wrap">
+    <div class="day-tag">JOUR 1 · ÉTAPE 3</div>
+    <h2>CONSTRUIRE LA LANDING PAGE</h2>
+    <p class="sec-intro">La page web qui présente ton offre et capture les courriels.</p>
+
+    <div class="step">
+      <div class="step-head"><div class="step-num">6</div><div class="step-title">Demande la structure complète</div></div>
+      <div class="step-body">
+        <div class="prompt"><div class="lbl">💬 PROMPT</div><div class="txt">« Construis ma landing page avec Next.js et mon design system. Sections : (1) accroche + formulaire courriel, (2) statistiques choc, (3) aperçu de mon guide, (4) un élément interactif partageable, (5) ma bio, (6) FAQ, (7) appel à l'action final. Mobile-friendly, mode clair forcé. »</div></div>
+        <div class="callout ex"><div class="lbl">MON EXEMPLE</div>Mon élément interactif, c'est un <span class="hl">calculateur CELI</span> : on bouge des curseurs, on voit combien on aura à 65 ans, et on peut partager une image de son résultat. C'est mon meilleur moteur de trafic — les gens partagent leur résultat, ça ramène du monde.</div>
+        <div class="callout tip"><div class="lbl">ASTUCE</div>Ajoute toujours un élément interactif partageable (calculateur, quiz, simulateur). C'est ce qui rend ta page « virale » et te ramène du trafic gratuit.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-head"><div class="step-num">7</div><div class="step-title">Visualise avant de publier</div></div>
+      <div class="step-body">
+        <p>Demande à Claude un aperçu (capture d'écran ou fichier HTML local) pour valider le visuel et le texte avant de mettre en ligne.</p>
+        <div class="prompt"><div class="lbl">💬 PROMPT</div><div class="txt">« Montre-moi un aperçu visuel de la page (desktop + mobile) avant qu'on la déploie, pour que je valide le design et le texte. »</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="a4">
+  <div class="wrap">
+    <div class="day-tag">JOUR 1 · ÉTAPE 4</div>
+    <h2>METTRE LE CODE SUR GITHUB</h2>
+    <p class="sec-intro">GitHub stocke le code de ton site. C'est gratuit et c'est la base pour le mettre en ligne ensuite.</p>
+
+    <div class="step">
+      <div class="step-head"><div class="step-num">8</div><div class="step-title">Crée ton compte GitHub</div></div>
+      <div class="step-body">
+        <ol class="actions">
+          <li>Va sur <a href="https://github.com/signup">github.com/signup</a></li>
+          <li>Entre ton courriel, un mot de passe, et choisis un nom d'utilisateur (ex : le mien c'est <span class="my">bamal</span>)</li>
+          <li>Vérifie ton courriel pour activer le compte</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-head"><div class="step-num">9</div><div class="step-title">Laisse Claude créer le dépôt et pousser le code</div></div>
+      <div class="step-body">
+        <p>Tu n'as pas besoin de savoir utiliser Git. Claude le fait pour toi — il a juste besoin d'une autorisation temporaire (un « token »).</p>
+        <ol class="actions">
+          <li>Va sur <a href="https://github.com/settings/tokens">github.com/settings/tokens</a> → « Generate new token (classic) »</li>
+          <li>Coche la permission <span class="chip">repo</span>, mets une expiration de 7 jours, génère</li>
+          <li>Copie le token (commence par <span class="chip">ghp_…</span>) et donne-le à Claude</li>
+          <li>Demande à Claude : « Crée un dépôt privé sur mon compte GitHub et pousse-y le code de ma landing page »</li>
+        </ol>
+        <div class="callout warn"><div class="lbl">⚠ SÉCURITÉ</div>Le token est comme un mot de passe temporaire. Dès que Claude a fini de pousser, retourne sur la page des tokens et clique « Delete » pour le révoquer. Crée-le toujours avec une expiration courte.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ JOUR 2 ============ -->
+<section id="b1">
+  <div class="wrap">
+    <div class="day-tag">JOUR 2 · ÉTAPE 5</div>
+    <h2>DÉPLOYER SUR VERCEL</h2>
+    <p class="sec-intro">Vercel prend ton code GitHub et le met en ligne. Gratuit, rapide, automatique.</p>
+
+    <div class="callout warn"><div class="lbl">⚠ ORDRE</div>GitHub doit être fait avant cette étape — Vercel se connecte à ton compte GitHub.</div>
+
+    <div class="step">
+      <div class="step-head"><div class="step-num">10</div><div class="step-title">Crée ton compte Vercel</div></div>
+      <div class="step-body">
+        <ol class="actions">
+          <li>Va sur <a href="https://vercel.com/signup">vercel.com/signup</a></li>
+          <li>Clique <strong>« Continue with GitHub »</strong> (le plus simple — ça connecte ton code automatiquement)</li>
+          <li>Autorise Vercel à accéder à ton GitHub</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-head"><div class="step-num">11</div><div class="step-title">Importe et déploie</div></div>
+      <div class="step-body">
+        <ol class="actions">
+          <li>Dans le tableau de bord : <strong>« Add New… » → « Project »</strong></li>
+          <li>Trouve ton dépôt (le mien : <span class="my">landing-8-erreurs</span>) → clique <strong>« Import »</strong></li>
+          <li>Ne touche à rien (Vercel détecte Next.js tout seul) → clique <strong>« Deploy »</strong></li>
+          <li>Attends 1-2 minutes → tu obtiens une adresse temporaire <span class="chip">ton-site.vercel.app</span></li>
+          <li>Ouvre cette adresse pour vérifier que ton site s'affiche</li>
+        </ol>
+        <div class="callout warn"><div class="lbl">⚠ SI LE DÉPLOIEMENT ÉCHOUE</div>Sur le plan gratuit, Vercel exige que les commits viennent de ton compte. Si tu vois une erreur « committer not associated », demande à Claude de réécrire les commits avec ton courriel GitHub officiel — il sait faire.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="b2">
+  <div class="wrap">
+    <div class="day-tag">JOUR 2 · ÉTAPE 6</div>
+    <h2>ACHETER & BRANCHER LE DOMAINE</h2>
+    <p class="sec-intro">Ton propre nom de domaine donne un site professionnel. C'est le seul vrai coût (~15-20 $/an).</p>
+
+    <div class="step">
+      <div class="step-head"><div class="step-num">12</div><div class="step-title">Achète ton domaine sur Cloudflare</div></div>
+      <div class="step-body">
+        <ol class="actions">
+          <li>Va sur <a href="https://dash.cloudflare.com">dash.cloudflare.com</a>, crée un compte</li>
+          <li>Cherche ton domaine (le mien : <span class="my">amalboukhdhir.ca</span>) → achète-le</li>
+          <li>Privilégie ton nom. Le <span class="chip">.ca</span> signale le Canada ; le <span class="chip">.com</span> est universel</li>
+        </ol>
+        <div class="callout tip"><div class="lbl">ASTUCE</div>Ton nom comme domaine est l'actif le plus durable — il survit à tous tes changements d'activité.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-head"><div class="step-num">13</div><div class="step-title">Branche le domaine sur Vercel</div></div>
+      <div class="step-body">
+        <ol class="actions">
+          <li>Dans Vercel : ton projet → <strong>Settings → Domains</strong></li>
+          <li>Tape ton domaine SANS www (ex : <span class="my">amalboukhdhir.ca</span>) → « Add »</li>
+          <li>Accepte la redirection automatique du <span class="chip">www</span> vers la version sans www</li>
+          <li>Comme le domaine est chez Cloudflare, clique <strong>« Auto configure »</strong> → Vercel règle le DNS tout seul</li>
+          <li>Attends quelques minutes → le statut passe à <strong>« Valid Configuration »</strong> (vert)</li>
+          <li>Ouvre ton domaine : le site s'affiche avec le cadenas HTTPS (gratuit, automatique)</li>
+        </ol>
+        <div class="callout warn"><div class="lbl">⚠ PATIENCE</div>La propagation DNS prend de quelques minutes à quelques heures. Si ça ne marche pas tout de suite, attends et réessaie.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="b3">
+  <div class="wrap">
+    <div class="day-tag">JOUR 2 · ÉTAPE 7</div>
+    <h2>CONFIGURER LE COURRIEL PRO</h2>
+    <p class="sec-intro">Une adresse contact@tondomaine qui arrive dans ta boîte habituelle. Gratuit avec Cloudflare.</p>
+
+    <div class="step">
+      <div class="step-head"><div class="step-num">14</div><div class="step-title">Active Cloudflare Email Routing</div></div>
+      <div class="step-body">
+        <ol class="actions">
+          <li>Dans Cloudflare → ton domaine → section <strong>« Email » → « Email Routing »</strong></li>
+          <li>Clique « Get started » → accepte d'ajouter les enregistrements MX (ça ne casse pas ton site)</li>
+          <li>Ajoute ta boîte de destination (la mienne : <span class="my">boukhdhiramal@yahoo.fr</span>) et vérifie-la via le courriel reçu</li>
+          <li>Crée une règle : <span class="my">contact@amalboukhdhir.ca</span> → ta boîte</li>
+          <li>Teste en envoyant un courriel à cette adresse depuis un autre compte</li>
+        </ol>
+        <div class="callout ex"><div class="lbl">MON EXEMPLE</div>Toutes les réponses des gens à mes emails arrivent dans mon Yahoo, mais l'expéditeur affiché reste <span class="my">contact@amalboukhdhir.ca</span> — pro et centralisé.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ JOUR 3 ============ -->
+<section id="c1">
+  <div class="wrap">
+    <div class="day-tag">JOUR 3 · ÉTAPE 8</div>
+    <h2>CONNECTER BREVO AU SITE</h2>
+    <p class="sec-intro">Brevo récupère les courriels du formulaire et envoie ta séquence automatique.</p>
+
+    <div class="step">
+      <div class="step-head"><div class="step-num">15</div><div class="step-title">Crée le compte, la liste, et la clé API</div></div>
+      <div class="step-body">
+        <ol class="actions">
+          <li>Crée un compte sur <a href="https://www.brevo.com">brevo.com</a> (gratuit jusqu'à 300 emails/jour)</li>
+          <li>Menu <strong>Contacts → Lists → « Add a new list »</strong> (la mienne : <span class="my">Lead Magnet 8 Erreurs</span>)</li>
+          <li>Clique sur la liste → note son numéro d'<strong>ID</strong> dans l'URL (le mien : <span class="my">5</span>)</li>
+          <li>Profil → <strong>SMTP & API → API Keys → « Generate a new API key »</strong></li>
+          <li>Copie la clé (commence par <span class="chip">xkeysib-…</span>) et garde-la en lieu sûr</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-head"><div class="step-num">16</div><div class="step-title">Ajoute les variables dans Vercel + redéploie</div></div>
+      <div class="step-body">
+        <ol class="actions">
+          <li>Vercel → ton projet → <strong>Settings → Environment Variables</strong></li>
+          <li>Ajoute <span class="chip">BREVO_API_KEY</span> (ta clé), <span class="chip">BREVO_LIST_ID</span> (ex : <span class="my">5</span>), <span class="chip">NEXT_PUBLIC_SITE_URL</span> (ton domaine)</li>
+          <li>Coche Production + Preview pour chacune, sauvegarde</li>
+          <li>Va dans <strong>Deployments → … → Redeploy</strong> (décoche « use existing cache »)</li>
+        </ol>
+        <div class="callout warn"><div class="lbl">⚠ NE SAUTE PAS LE REDÉPLOIEMENT</div>Vercel ne prend pas en compte les nouvelles variables tant que tu n'as pas redéployé. Sans ça, ton formulaire affichera une erreur.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="c2">
+  <div class="wrap">
+    <div class="day-tag">JOUR 3 · ÉTAPE 9</div>
+    <h2>AUTHENTIFIER LE DOMAINE (ANTI-SPAM)</h2>
+    <p class="sec-intro">L'étape la plus importante pour que tes emails arrivent en boîte de réception, pas en spam.</p>
+
+    <div class="step">
+      <div class="step-head"><div class="step-num">17</div><div class="step-title">Ajoute ton domaine dans Brevo</div></div>
+      <div class="step-body">
+        <ol class="actions">
+          <li>Brevo → profil → <strong>Senders, Domains & IPs → onglet Senders</strong></li>
+          <li>Ajoute ton expéditeur (le mien : <span class="my">contact@amalboukhdhir.ca</span>), vérifie-le via le courriel reçu dans ta boîte</li>
+          <li>Onglet <strong>Domains → « Add a domain »</strong> → entre ton domaine</li>
+          <li>Brevo affiche 3-4 enregistrements DNS (code de vérification + 2 DKIM + 1 DMARC)</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-head"><div class="step-num">18</div><div class="step-title">Ajoute ces enregistrements dans Cloudflare</div></div>
+      <div class="step-body">
+        <ol class="actions">
+          <li>Cloudflare → ton domaine → <strong>DNS → Records</strong></li>
+          <li>Pour chaque enregistrement Brevo : « Add record » → copie le Type, le Nom et la Valeur exactement</li>
+          <li>Pour les 2 enregistrements <strong>DKIM (CNAME)</strong> : mets le proxy sur <strong>« DNS only » (nuage GRIS, pas orange)</strong></li>
+          <li>Reviens sur Brevo → « Vérifier la configuration » → attends les ✓ verts</li>
+        </ol>
+        <div class="callout warn"><div class="lbl">⚠ LE PIÈGE LE PLUS COURANT</div>Si les CNAME DKIM sont en « Proxied » (nuage orange), Brevo ne pourra pas les vérifier. Clique le nuage pour le passer en gris (« DNS only »).</div>
+        <div class="callout tip"><div class="lbl">VÉRIFIE TON SCORE</div>Une fois tout vert, teste un email sur <a href="https://www.mail-tester.com">mail-tester.com</a>. Vise 8+/10. Moi j'ai eu <span class="hl">9.2/10</span>.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="c3">
+  <div class="wrap">
+    <div class="day-tag">JOUR 3 · ÉTAPE 10</div>
+    <h2>EMAILS & AUTOMATISATION</h2>
+    <p class="sec-intro">La séquence qui transforme un téléchargement en rendez-vous, automatiquement.</p>
+
+    <div class="step">
+      <div class="step-head"><div class="step-num">19</div><div class="step-title">Crée tes templates d'emails</div></div>
+      <div class="step-body">
+        <p>Demande à Claude d'écrire ta séquence, puis crée chaque email dans Brevo (<strong>Campaigns → Templates</strong>).</p>
+        <div class="callout ex"><div class="lbl">MA SÉQUENCE (5 EMAILS SUR 7 JOURS)</div>J0 : livraison du guide · J1 : j'approfondis une erreur clé + lien vers mon calculateur · J3 : mon histoire personnelle · J5 : l'invitation à réserver · J7 : dernier mot, sans pression.</div>
+        <div class="callout tip"><div class="lbl">ASTUCE ANTI-SPAM</div>Garde un ton humain et personnel. Mets le texte avant les boutons. Évite « GRATUIT », « CLIQUEZ ICI ». Pour le lien de téléchargement, pointe vers une page de ton site (ex : <span class="my">/merci</span>) plutôt que directement vers le fichier PDF.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-head"><div class="step-num">20</div><div class="step-title">Monte l'automatisation</div></div>
+      <div class="step-body">
+        <ol class="actions">
+          <li>Brevo → <strong>Automations → Create an automation → from scratch</strong></li>
+          <li>Déclencheur : <strong>« A contact is added to a list »</strong> → choisis ta liste</li>
+          <li>Ajoute : Email 1 (immédiat) → Attendre 1 jour → Email 2 → Attendre 2 jours → Email 3 → etc.</li>
+          <li>Clique <strong>« Activate »</strong> en haut</li>
+        </ol>
+        <div class="callout warn"><div class="lbl">⚠ ACTIVE LE WORKFLOW</div>Sans activation, rien ne se déclenche. Vérifie que le statut affiche « Active ».</div>
+        <div class="callout tip"><div class="lbl">TESTE EN PETIT D'ABORD</div>Crée une version test avec un délai court (15 min) entre 2 emails, et déclenche-la avec une adresse fraîche pour tout vérifier avant de mettre les vrais délais.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="c4">
+  <div class="wrap">
+    <div class="day-tag">JOUR 3 · ÉTAPE 11</div>
+    <h2>CALENDLY, TEST & LANCEMENT</h2>
+    <p class="sec-intro">Le dernier maillon : permettre de réserver, tout tester, puis lancer.</p>
+
+    <div class="step">
+      <div class="step-head"><div class="step-num">21</div><div class="step-title">Configure Calendly</div></div>
+      <div class="step-body">
+        <ol class="actions">
+          <li>Crée un compte sur <a href="https://calendly.com">calendly.com</a> (gratuit)</li>
+          <li>Crée un type de rendez-vous (ex : « Appel découverte — 30 min »)</li>
+          <li>Récupère ton lien (le mien : <span class="my">calendly.com/boukhdhiramal90/30min</span>)</li>
+          <li>Insère ce lien comme bouton dans ton guide PDF et tes emails</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-head"><div class="step-num">22</div><div class="step-title">Teste tout le funnel de bout en bout</div></div>
+      <div class="step-body">
+        <ol class="actions">
+          <li>Va sur ton site, inscris-toi avec une adresse fraîche</li>
+          <li>Vérifie : le formulaire confirme, le contact apparaît dans Brevo</li>
+          <li>Vérifie : tu reçois l'Email 1 (regarde aussi le dossier spam les premiers jours)</li>
+          <li>Vérifie : le lien du guide fonctionne, le bouton Calendly ouvre ton calendrier</li>
+          <li>Si un email tombe en spam, marque-le « Non-spam » — ça entraîne le filtre</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-head"><div class="step-num">23</div><div class="step-title">Lance</div></div>
+      <div class="step-body">
+        <p>Partage ton lien : ta communauté, tes réseaux, ta bio Instagram, ta signature email. Demande des retours. Réponds vite aux premiers commentaires pour créer une dynamique.</p>
+        <div class="callout tip"><div class="lbl">LA RÉPUTATION SE CONSTRUIT</div>Ton domaine est neuf : sa réputation d'envoi se bâtit sur 2-4 semaines. Commence par des contacts engagés qui ouvriront tes emails. Plus ils ouvrent et ne marquent pas spam, plus tu arrives en inbox.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OUTRO -->
+<div class="outro">
+  <div class="wrap">
+    <h2>C'EST <span class="o">TON TOUR.</span></h2>
+    <p>Tu as maintenant le plan (Partie 1) et le détail de chaque clic (Partie 2). Tout ce que j'ai construit, tu peux le construire aussi — sans coder, avec Claude comme copilote.</p>
+    <p>Commence aujourd'hui par l'étape 1. Une seule. Le reste suit.</p>
+    <p style="margin-top:22px;font-weight:700;color:#fff">Tu bloques sur une étape ? Écris-moi.</p>
+    <a href="https://wa.me/13673802720?text=Bonjour%20Amal%2C%20j%27ai%20une%20question%20sur%20le%20manuel%20%C2%AB%20De%20l%27id%C3%A9e%20au%20site%20en%203%20jours%20%C2%BB." class="wa-btn" style="margin:6px 0 4px">M'ÉCRIRE SUR WHATSAPP</a>
+    <div style="margin-top:14px"><a href="https://amalboukhdhir.ca" class="site-link">Découvrir mon site → amalboukhdhir.ca</a></div>
+    <div class="tag" style="margin-top:22px">DE LA PRESSION À LA LIBERTÉ.</div>
+  </div>
+</div>
+<div class="foot"><div class="wrap">© Amal Boukhdhir · 2026 · Guide détaillé partagé pour ma communauté. Les interfaces des outils peuvent évoluer ; l'esprit des étapes reste le même.</div></div>
+
+<script>
+(function(){
+  var steps=[].slice.call(document.querySelectorAll('.step'));
+  var KEY='amal-manuel2-progress-v1';
+  var st={}; try{st=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){}
+  var fill=document.getElementById('p2fill'),cnt=document.getElementById('p2count'),pctEl=document.getElementById('p2pct');
+  function refresh(){
+    var done=0; steps.forEach(function(s,i){ if(st['s'+i]) done++; });
+    var pct=steps.length?Math.round(done/steps.length*100):0;
+    if(fill)fill.style.width=pct+'%'; if(pctEl)pctEl.textContent=pct+'%'; if(cnt)cnt.textContent=done+' / '+steps.length;
+  }
+  steps.forEach(function(s,i){
+    var cb=document.createElement('div'); cb.className='step-check'; cb.setAttribute('aria-hidden','true'); cb.textContent='\u2713';
+    var head=s.querySelector('.step-head'); head.insertBefore(cb, head.firstChild);
+    if(st['s'+i]) s.classList.add('done');
+    head.style.cursor='pointer';
+    head.addEventListener('click', function(){
+      st['s'+i]=!st['s'+i];
+      try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}
+      s.classList.toggle('done', !!st['s'+i]); refresh();
+    });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
